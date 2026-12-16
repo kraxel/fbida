@@ -1,6 +1,6 @@
 Name:         fbida
 License:      GPLv2+
-Version:      2.15
+Version:      2.16
 Release:      1%{?dist}
 Summary:      fbida
 URL:          http://www.kraxel.org/blog/linux/%{name}/
@@ -99,6 +99,12 @@ cp man/fbgs.1 %{buildroot}%{_mandir}/man1
 %{_mandir}/man1/exiftran.1*
 
 %changelog
+* Wed Dec 16 2026 Gerd Hoffmann <kraxel@redhat.com> 2.16-1
+- read-gif: bound buffers by the image size (two heap overflows)
+  (research@deusrex.ai)
+- exiftran: fix trim option logic (kraxel@redhat.com)
+- fbdev: pick 32bpp pixman format by red channel offset (szymon@graczyk.dev)
+
 * Thu Jan 22 2026 Gerd Hoffmann <kraxel@redhat.com> 2.15-1
 - ci: add tito rpm test build (kraxel@redhat.com)
 - spec: add util-linux to build deps (kraxel@redhat.com)
