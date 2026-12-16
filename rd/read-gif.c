@@ -114,7 +114,6 @@ gif_init(FILE *fp, char *filename, unsigned int page,
 
     h->infile = fp;
     h->gif = DGifOpenFileHandle(fileno(fp), &giferror);
-    h->row = malloc(h->gif->SWidth * sizeof(GifPixelType));
 
     while (0 == image) {
 	RecordType = gif_fileread(h);
@@ -139,6 +138,7 @@ gif_init(FILE *fp, char *filename, unsigned int page,
 	    info->height = h->h = h->gif->Image.Height;
 #endif
             info->npages = 1;
+	    h->row = malloc(h->w * sizeof(GifPixelType));
 	    image = 1;
 	    if (debug)
 		fprintf(stderr,"gif: reading image record ...\n");
@@ -148,9 +148,9 @@ gif_init(FILE *fp, char *filename, unsigned int page,
 		h->il = malloc(h->w * h->h * sizeof(GifPixelType));
 		for (i = 0; i < h->h; i += 8)
 		    DGifGetLine(h->gif, h->il + h->w*i,h->w);
-		for (i = 4; i < h->gif->SHeight; i += 8)
+		for (i = 4; i < h->h; i += 8)
 		    DGifGetLine(h->gif, h->il + h->w*i,h->w);
-		for (i = 2; i < h->gif->SHeight; i += 4)
+		for (i = 2; i < h->h; i += 4)
 		    DGifGetLine(h->gif, h->il + h->w*i,h->w);
 	    }
 	    break;
